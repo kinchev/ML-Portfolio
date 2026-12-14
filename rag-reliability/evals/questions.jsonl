@@ -1,0 +1,16 @@
+{"question":"How long can a refresh token request a new access token?","expected_source":"authentication.md","expected_phrases":["14 days"]}
+{"question":"What happens after five failed password attempts?","expected_source":"authentication.md","expected_phrases":["locked","15 minutes"]}
+{"question":"Which clock problem can break single sign-on?","expected_source":"authentication.md","expected_phrases":["five minutes"]}
+{"question":"When are invoices created?","expected_source":"billing.md","expected_phrases":["first business day"]}
+{"question":"How many days does a customer have to request an annual subscription refund?","expected_source":"billing.md","expected_phrases":["30 days"]}
+{"question":"What should a client do after an HTTP 429 response?","expected_source":"api_limits.md","expected_phrases":["Retry-After"]}
+{"question":"How large can a bulk import request be?","expected_source":"api_limits.md","expected_phrases":["100 records","5 MB"]}
+{"question":"For how long is an export download link available?","expected_source":"data_export.md","expected_phrases":["48 hours"]}
+{"question":"How often do customers get updates during a complete outage?","expected_source":"incidents.md","expected_phrases":["30 minutes"]}
+{"question":"When must the postmortem be written?","expected_source":"incidents.md","expected_phrases":["five business days"]}
+{"question":"Which latency level triggers a release rollback?","expected_source":"deployments.md","expected_phrases":["750 milliseconds"]}
+{"question":"How much traffic receives the first canary release?","expected_source":"deployments.md","expected_phrases":["5%"]}
+{"question":"How long are administrator audit records kept?","expected_source":"security.md","expected_phrases":["365 days"]}
+{"question":"What information is prohibited in logs?","expected_source":"security.md","expected_phrases":["passwords","access tokens"]}
+{"question":"Who is the company CEO?","expected_source":null,"expected_phrases":[]}
+{"question":"What is the office address in Paris?","expected_source":null,"expected_phrases":[]}

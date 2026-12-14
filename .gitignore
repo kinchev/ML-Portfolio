@@ -1,2 +1,9 @@
 venv
 .DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.egg-info/
+astrology-rag/chroma_db/

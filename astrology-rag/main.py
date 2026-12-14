@@ -19,25 +19,25 @@ print("Initializing Hugging Face embedding model...")
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
 # 4. Create Vector Store
-print("Creating ChromaDB vector store...")
-vector_store = Chroma.from_documents(documents=chunks, embedding=embeddings)
+# ... (Steps 1-3 remain the same) ...
+
+# 4. Create or Load Vector Store with Persistence
+print("Setting up ChromaDB vector store...")
+vector_store = Chroma.from_documents(
+    documents=chunks, 
+    embedding=embeddings,
+    persist_directory="./chroma_db" # Saves to disk so you don't re-embed next run
+)
 
 # 5. Semantic Search (Retrieval)
 query = "What does Surya (Sun) represent? Karakas, soul, and significations."
-print(f"\nSearching for chunks matching: '{query}'")
 retrieved_docs = vector_store.similarity_search(query, k=5)
-
-# Combine the retrieved chunks into a single text block
 context_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
 
-# 6. Generation (Connecting to Ollama)
+# 6. Generation using LCEL
 print("\nConnecting to local Qwen model via Ollama...")
-# Note: Ensure the model name exactly matches what you installed in Ollama (e.g., "qwen", "qwen:7b", or "qwen2.5")
 llm = OllamaLLM(model="qwen2.5-coder:7b")
 
-
-
-# Create the strict instructions for the AI
 prompt = PromptTemplate.from_template("""
 You are an expert in Vedic astrology. Answer the user's question using ONLY the provided context below.
 If the answer is not in the context, just say "I don't know based on the provided text." Do not make up information.
@@ -50,11 +50,15 @@ Question: {question}
 Answer:
 """)
 
-# Format the prompt with our specific context and question
-formatted_prompt = prompt.format(context=context_text, question=query)
+# Create an LCEL chain
+chain = prompt | llm 
 
 print("Generating answer (this might take a few seconds on your M1 Max)...")
-answer = llm.invoke(formatted_prompt)
+# Invoke the chain directly with the variables
+answer = chain.invoke({
+    "context": context_text, 
+    "question": query
+})
 
 print("\n=== 🤖 FINAL RAG ANSWER ===")
 print(answer)

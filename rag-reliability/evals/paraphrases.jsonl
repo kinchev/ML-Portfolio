@@ -1,0 +1,14 @@
+{"question":"An employee has been idle for an hour. What happens to the access token?","expected_source":"authentication.md","expected_phrases":["60 minutes"]}
+{"question":"Can support skip the lock after repeated wrong passwords?","expected_source":"authentication.md","expected_phrases":["cannot bypass"]}
+{"question":"What timing does billing use for issuing monthly invoices?","expected_source":"billing.md","expected_phrases":["first business day"]}
+{"question":"After a card payment fails, when does the system try again?","expected_source":"billing.md","expected_phrases":["three days","seven days"]}
+{"question":"Which header tells API clients how long to wait after they are throttled?","expected_source":"api_limits.md","expected_phrases":["Retry-After"]}
+{"question":"Can one bulk import contain 200 records?","expected_source":"api_limits.md","expected_phrases":["100 records"]}
+{"question":"How quickly should a data export finish?","expected_source":"data_export.md","expected_phrases":["24 hours"]}
+{"question":"When will an export URL stop working?","expected_source":"data_export.md","expected_phrases":["48 hours"]}
+{"question":"Who gets paged when the entire service is down?","expected_source":"incidents.md","expected_phrases":["on-call engineer"]}
+{"question":"How soon should the team produce the blameless report after a major incident?","expected_source":"incidents.md","expected_phrases":["five business days"]}
+{"question":"What fraction of production traffic sees the canary first?","expected_source":"deployments.md","expected_phrases":["5%"]}
+{"question":"Are raw customer documents permitted in application logs?","expected_source":"security.md","expected_phrases":["raw customer document content"]}
+{"question":"What is the founder's phone number?","expected_source":null,"expected_phrases":[]}
+{"question":"Does the application support OAuth login?","expected_source":null,"expected_phrases":[]}
